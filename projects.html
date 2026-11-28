@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,90 +12,180 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <style>
-        :root { --bg: #0f1117; --card: #1a1d27; --primary: #3b82f6; }
-        body { font-family: "Inter", sans-serif; background-color: var(--bg); color: white; margin: 0; overflow-x: hidden; }
+        :root {
+            --bg: #0f1117;
+            --card: #1a1d27;
+            --primary: #3b82f6;
+        }
 
-        /* --- PROJECT CARD IMPROVED --- */
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
         .project-card {
             background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,.05);
             border-radius: 32px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all .4s cubic-bezier(.4,0,.2,1);
             cursor: pointer;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             height: 100%;
         }
-        .project-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(0,0,0,.5);
+        }
 
         .image-container {
-            height: 200px; /* Lebih pendek di mobile */
+            height: 200px;
             position: relative;
             overflow: hidden;
             background: #000;
         }
-        @media (min-width: 768px) { .image-container { height: 240px; } }
+
+        @media (min-width: 768px) {
+            .image-container { height: 240px; }
+        }
 
         .project-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: top;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform .6s cubic-bezier(.4,0,.2,1);
         }
-        .project-card:hover .project-image { transform: scale(1.1); }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
 
         .image-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.8));
+            background: linear-gradient(to bottom, rgba(0,0,0,.1), rgba(0,0,0,.8));
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             padding: 20px;
         }
 
-        /* --- FILTERS --- */
         .filter-btn {
-            padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
-            color: #a1a1aa; transition: 0.3s; background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.05); white-space: nowrap;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #a1a1aa;
+            transition: .3s;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.05);
+            white-space: nowrap;
         }
-        .filter-btn.active { background: white; color: black; border-color: white; }
 
-        /* --- MODAL --- */
+        .filter-btn.active {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+
         #caseStudyModal {
-            position: fixed; inset: 0; z-index: 10000; background: rgba(10, 11, 15, 0.95);
-            backdrop-filter: blur(15px); display: none; align-items: center; justify-content: center; padding: 15px;
-        }
-        .modal-content {
-            background: #161922; width: 100%; max-width: 1000px; max-height: 90vh;
-            border-radius: 32px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1);
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(10,11,15,.95);
+            backdrop-filter: blur(15px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
         }
 
-        /* --- NAVIGATION --- */
-        .glass-nav { 
-            background: rgba(23, 23, 23, 0.8); backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255,255,255,0.1); padding: 6px; border-radius: 20px;
-            display: flex; align-items: center; width: fit-content; min-width: 280px;
+        .modal-content {
+            background: #161922;
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            border-radius: 32px;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,.1);
         }
-        .nav-link { color: #a1a1aa; transition: 0.3s; padding: 8px 12px; border-radius: 14px; font-weight: 600; font-size: 11px; }
+
+        .glass-nav {
+            background: rgba(23,23,23,.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.1);
+            padding: 6px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            min-width: 280px;
+        }
+
+        .nav-link {
+            color: #a1a1aa;
+            transition: .3s;
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
         @media (min-width: 640px) {
-            .nav-link { font-size: 13px; padding: 8px 16px; }
+            .nav-link {
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+
             .glass-nav { min-width: 320px; }
         }
-        .nav-link.active { color: white; background: var(--primary); }
+
+        .nav-link.active {
+            color: white;
+            background: var(--primary);
+        }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-in { opacity: 0; animation: fadeInUp 0.8s ease forwards; }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-        #preloader { position: fixed; inset: 0; z-index: 99999; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+        .animate-in {
+            opacity: 0;
+            animation: fadeInUp .8s ease forwards;
+        }
+
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
 </head>
+
 <body class="p-4 md:p-8 lg:p-16">
 
     <!-- PRELOADER -->
@@ -102,7 +193,7 @@
         <div class="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
     </div>
 
-    <!-- NAVIGASI -->
+    <!-- NAVIGATION -->
     <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-nav shadow-2xl">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
@@ -115,70 +206,103 @@
     <!-- HEADER -->
     <section class="max-w-7xl mx-auto mt-12 md:mt-20 mb-10 md:mb-16 text-center animate-in">
         <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
-            <span class="text-[9px] md:text-[10px] font-black text-blue-500 uppercase tracking-widest text-white-500">Premium Portfolio</span>
+            <span class="text-[9px] md:text-[10px] font-black text-blue-500 uppercase tracking-widest">
+                Premium Portfolio
+            </span>
         </div>
-        <h1 class="text-4xl md:text-7xl font-extrabold tracking-tighter mb-4 md:mb-6">Visual Showcase</h1>
-        <p class="text-zinc-400 text-sm md:text-lg max-w-2xl mx-auto italic px-4">"Good design is obvious. Great design is transparent."</p>
+
+        <h1 class="text-4xl md:text-7xl font-extrabold tracking-tighter mb-4 md:mb-6">
+            Visual Showcase
+        </h1>
+
+        <p class="text-zinc-400 text-sm md:text-lg max-w-2xl mx-auto italic px-4">
+            "Good design is obvious. Great design is transparent."
+        </p>
     </section>
 
     <!-- SEARCH & FILTERS -->
-    <header class="max-w-7xl mx-auto mb-10 animate-in px-2" style="animation-delay: 0.1s">
+    <header class="max-w-7xl mx-auto mb-10 animate-in px-2" style="animation-delay:.1s">
         <div class="flex flex-col md:flex-row justify-between gap-4 md:gap-6 bg-white/5 p-3 md:p-4 rounded-[28px] border border-white/5">
-            <!-- Search -->
+
             <div class="relative w-full md:max-w-md">
                 <i data-lucide="search" class="absolute left-4 top-3 w-4 h-4 text-zinc-500"></i>
-                <input type="text" id="searchInput" class="w-full bg-black/20 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 outline-none focus:border-blue-500 text-sm" placeholder="Search project..." />
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="w-full bg-black/20 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 outline-none focus:border-blue-500 text-sm"
+                    placeholder="Search project..."
+                />
             </div>
-            <!-- Filters -->
+
             <div class="flex gap-2 overflow-x-auto no-scrollbar py-1">
-                <button class="filter-btn active" onclick="filterProjects('All')">All</button>
-                <button class="filter-btn" onclick="filterProjects('Website')">Website</button>
-                <button class="filter-btn" onclick="filterProjects('Dashboard')">Dashboard</button>
-                <button class="filter-btn" onclick="filterProjects('POS')">POS</button>
+                <button class="filter-btn active" onclick="filterProjects('All', this)">All</button>
+                <button class="filter-btn" onclick="filterProjects('Website', this)">Website</button>
+                <button class="filter-btn" onclick="filterProjects('Dashboard', this)">Dashboard</button>
+                <button class="filter-btn" onclick="filterProjects('POS', this)">POS</button>
             </div>
         </div>
     </header>
 
-    <!-- GRID -->
+    <!-- PROJECT GRID -->
     <main class="max-w-7xl mx-auto mb-40 px-2">
         <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            <!-- Render via JS -->
         </div>
     </main>
 
-    <!-- MODAL -->
+    <!-- CASE STUDY MODAL -->
     <div id="caseStudyModal" onclick="closeModal()">
         <div class="modal-content shadow-2xl" id="modalContainer" onclick="event.stopPropagation()"></div>
     </div>
 
     <script>
+        // ==========================================
+        // PROJECT DATA
+        // ==========================================
+
         const projects = [
             {
                 id: 1,
-                title: "Chicken Farm Monitoring",
-                client: "NusaFarm Digital",
-                category: "Dashboard",
-                desc: "Sistem otomasi kandang ayam berbasis IoT dan Laravel.",
-                image: "src/assets/Projects/system_monitoring.png",
-                impact: ["+240%", "Real-time", "0.8s"],
-                impactLabels: ["Data Accuracy", "Monitoring", "Response"],
-                tags: ["#Laravel", "#IoT", "#Analytics"],
-                challenge: "Pemantauan manual sering menyebabkan keterlambatan penanganan ternak.",
-                solution: "Sensor IoT yang mengirimkan data suhu dan kelembaban langsung ke Dashboard Laravel secara real-time."
+                title: "CUTS & CO. Barber Booking",
+                client: "CUTS & CO.",
+                category: "Website",
+                desc: "Website barbershop modern dengan katalog layanan, profil barber, dan sistem booking online yang memudahkan pelanggan melakukan reservasi.",
+                image: "src/assets/Projects/cuts-and-co.png",
+
+                demoUrl: "https://cut-and-co-tan.vercel.app/",
+                sourceUrl: "",
+
+                impact: ["Online Booking", "Service Catalog", "Mobile Friendly"],
+                impactLabels: ["Reservation Access", "Service Information", "Responsive Experience"],
+
+                tags: ["HTML", "CSS", "JavaScript", "Booking System", "Barbershop"],
+
+                challenge: "Pelanggan membutuhkan informasi layanan dan harga yang jelas serta cara reservasi yang praktis tanpa harus datang langsung atau menghubungi barbershop secara manual.",
+
+                solution: "Mengembangkan website dengan katalog layanan, profil barber, form booking, validasi input, dan integrasi WhatsApp untuk meneruskan permintaan reservasi."
             },
+
             {
                 id: 2,
-                title: "TikTok Pricing Dashboard",
-                client: "Marketplace Pro",
+                title: "MOTION RENTAL",
+                client: "MOTION RENTAL",
                 category: "Website",
-                desc: "Alat bantu seller untuk kalkulasi profit dan harga saing.",
-                image: "src/assets/Projects/dashboard_profit.png",
-                impact: ["18 Jam", "35%", "Otomatis"],
-                impactLabels: ["Time Saved", "Profit Up", "Pricing"],
-                tags: ["#Python", "#Automation", "#SaaS"],
-                challenge: "Seller butuh waktu berjam-jam setiap hari untuk cek harga kompetitor.",
-                solution: "Otomatisasi pengecekan harga menggunakan Python Crawler dan visualisasi di Dashboard."
+                desc: "Website rental mobil dengan katalog kendaraan, filter kategori dan transmisi, detail mobil, serta kalkulasi estimasi biaya dan formulir booking melalui WhatsApp.",
+                image: "src/assets/Projects/motion-rental.png",
+
+                demoUrl: "https://motion-rental.vercel.app/",
+                sourceUrl: "",
+
+                impact: ["Car Catalog", "Auto Pricing", "Whatsapp Booking"],
+                impactLabels: ["Vehicle Discovery", "Rental Estimation", "Booking Access"],
+
+                tags: ["HTML", "CSS", "JavaScript", "Car Rental", "Booking System", "WhatsApp Integration"],
+
+                challenge: "Calon pelanggan kesulitan membandingkan kendaraan, mengetahui estimasi biaya sewa, dan mengirimkan permintaan booking melalui proses yang praktis.",
+
+                solution: "Membangun katalog rental mobil interaktif dengan filter kendaraan, detail unit, kalkulasi biaya berdasarkan durasi sewa, estimasi biaya driver, validasi tanggal, dan pengiriman booking melalui WhatsApp."
             },
+
             {
                 id: 3,
                 title: "Sea Food Management",
@@ -186,113 +310,376 @@
                 category: "POS",
                 desc: "Sistem kasir dan reservasi online dengan QR Code.",
                 image: "src/assets/Projects/seafood_web.png",
+
+                demoUrl: "https://warung-sea-food-mks.vercel.app/",
+                sourceUrl: "",
+
                 impact: ["4.8x", "12k+", "98/100"],
                 impactLabels: ["Efficiency", "Daily Users", "Speed Score"],
+
                 tags: ["#React", "#Tailwind", "#POS"],
+
                 challenge: "Proses pemesanan manual yang sering salah input.",
+
                 solution: "Sistem QR-Order yang memungkinkan pelanggan pesan langsung dari meja."
             },
+
             {
                 id: 4,
-                title: "Smart Warung Dashboard",
-                client: "Dammy Project",
-                category: "POS",
-                desc: "Sistem warung digital dengan dashboard analitik penjualan.",
-                image: "src/assets/Projects/smart_warung.png",
-                impact: ["4.8x", "12k+", "98/100"],
-                impactLabels: ["Efficiency", "Daily Users", "Speed Score"],
-                tags: ["#React", "#Tailwind", "#POS"],
-                challenge: "Proses lebih efisien untuk warung tradisional yang masih manual.",
-                solution: "Sistem digitalisasi warung dengan dashboard analitik penjualan dan stok barang."
+                title: "Kopi Localo",
+                client: "Kopi Localo",
+                category: "website",
+                desc: "Website company profile dan katalog digital untuk coffee shop dengan tampilan premium editorial, menampilkan identitas brand, menu, informasi lokasi, dan pengalaman pelanggan.",
+                image: "src/assets/Projects/kopi-localo.png",
+    
+                demoUrl: "https://kopi-localo.vercel.app/",
+                sourceUrl: "",
+    
+                impact: ["Brand Identity", "Digital Menu", "Responsive"],
+                impactLabels: ["Brand Recognition", "Menu Showcase", "Mobile Experience"],
+    
+                tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "Coffee Shop"],
+    
+                challenge: "Coffee shop membutuhkan kehadiran digital yang menarik agar calon pelanggan dapat mengenal brand, melihat menu, dan mendapatkan informasi bisnis dengan mudah.",
+    
+                solution: "Membangun website coffee shop dengan visual Premium Editorial, struktur informasi yang jelas, katalog menu, dan layout responsif untuk desktop maupun mobile."
+            },
+
+            {
+                id: 5,
+                title: "Rona Goods",
+                client: "Rona Goods",
+                category: "website",
+                desc: "Concept e-commerce storefront untuk brand lifestyle dan produk lokal, dengan pengalaman belanja modern yang menampilkan katalog produk, pencarian, wishlist, keranjang, dan pemesanan melalui WhatsApp.",
+                image: "src/assets/Projects/rona-goods.png",
+    
+                demoUrl: "https://rona-goods.vercel.app/",
+                sourceUrl: "",
+    
+                impact: ["Smart Catalog", "Wishlist & Cart", "WhatsApp Checkout"],
+                impactLabels: ["Product Discovery", "Shopping Experience", "Order Convenience"],
+    
+                tags: ["HTML", "CSS", "JavaScript", "E-commerce", "LocalStorage", "WhatsApp Integration", "Responsive Design"],
+    
+                challenge: "Brand produk lokal membutuhkan storefront digital yang menarik dan mudah digunakan. Pelanggan juga perlu cara praktis untuk menemukan produk, menyimpan pilihan, dan mengirim pesanan.",
+    
+                solution: "Membangun storefront dengan gaya Modern Editorial, katalog berdasarkan kategori, pencarian produk, filter dan sorting harga, modal detail produk, wishlist dan cart berbasis LocalStorage, serta checkout melalui WhatsApp."
+            },
+
+            {
+                id: 6,
+                title: "FreshFold Laundry",
+                client: "FreshFold Laundry",
+                category: "website",
+                desc: "Website layanan laundry modern yang memudahkan pelanggan melihat daftar layanan dan harga, menghitung estimasi biaya berdasarkan berat cucian, serta menjadwalkan pickup melalui WhatsApp.",
+                image: "src/assets/Projects/freshfold.png",
+    
+                demoUrl: "https://freshfold-laundry-liard.vercel.app/",
+                sourceUrl: "",
+    
+                impact: ["3 Paket", "1–20 kg", "Online"],
+                impactLabels: ["Laundry Pricing", "Weight Calculator", "Pickup Booking"],
+    
+                tags: ["HTML", "CSS", "JavaScript", "Laundry Service", "Price Calculator", "WhatsApp Integration", "Responsive Design"],
+                challenge: "Pelanggan sering kesulitan mengetahui pilihan layanan laundry, membandingkan harga, dan mengatur penjemputan cucian. Proses pemesanan manual juga membuat pelanggan harus menghubungi pihak laundry hanya untuk menanyakan estimasi biaya.",
+    
+                solution: "Membangun website laundry dengan desain Fresh Minimalist menggunakan warna Sage Green, Cream, dan White. Website menyediakan katalog layanan dengan filter kategori, kalkulator harga berdasarkan berat cucian, formulir pickup dengan pilihan tanggal dan jam, serta pengiriman detail pesanan melalui WhatsApp."
+            },
+
+            {
+                id: 7,
+                title: "Senyum Dental",
+                client: "Senyum Dental",
+                category: "website",
+                desc: "Website klinik gigi modern yang membantu pasien mengenal layanan perawatan, melihat profil dokter gigi, mengetahui informasi klinik, dan melakukan konsultasi atau booking secara online.",
+                image: "src/assets/Projects/senyum-dental.png",
+    
+                demoUrl: "https://senyum-dental-nu.vercel.app/",
+                sourceUrl: "",
+    
+                impact: ["5+", "1.2K+", "4.9/5"],
+                impactLabels: ["Years of Experience", "Patients Served", "Patient Rating"],
+    
+                tags: ["HTML", "CSS", "JavaScript", "Healthcare", "Dental Clinic", "Online Booking", "WhatsApp Integration", "Responsive Design"],
+    
+                challenge: "Calon pasien sering kesulitan mendapatkan informasi layanan, harga perawatan, jadwal, dan profil dokter dalam satu platform. Proses booking manual juga membuat pasien harus menghubungi klinik secara langsung untuk reservasi.",
+    
+                solution: "Membangun website klinik gigi responsif dengan informasi layanan dan harga, profil dokter, jam operasional, testimoni pasien, serta formulir booking konsultasi. Form dilengkapi validasi dan pilihan layanan serta dokter, kemudian mengirimkan detail permintaan reservasi melalui WhatsApp."
             }
         ];
 
+
+        // ==========================================
+        // RENDER PROJECTS
+        // ==========================================
+
         function renderProjects(data) {
-            const grid = document.getElementById('projectGrid');
+            const grid = document.getElementById("projectGrid");
+
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-20 text-zinc-500">
+                        <i data-lucide="folder-search" class="w-12 h-12 mx-auto mb-4"></i>
+                        <p>Project tidak ditemukan.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
             grid.innerHTML = data.map(p => `
                 <div class="project-card animate-in" onclick="openModal(${p.id})">
+
                     <div class="image-container">
                         <img src="${p.image}" class="project-image" alt="${p.title}">
+
                         <div class="image-overlay">
-                            <span class="bg-blue-600 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest w-fit mb-2">${p.category}</span>
-                            <h3 class="text-xl md:text-2xl font-black tracking-tight">${p.title}</h3>
+                            <span class="bg-blue-600 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest w-fit mb-2">
+                                ${p.category}
+                            </span>
+
+                            <h3 class="text-xl md:text-2xl font-black tracking-tight">
+                                ${p.title}
+                            </h3>
                         </div>
                     </div>
+
                     <div class="p-5 md:p-6 flex flex-col flex-grow">
-                        <p class="text-zinc-400 text-xs md:text-sm mb-6 flex-grow">${p.desc}</p>
+
+                        <p class="text-zinc-400 text-xs md:text-sm mb-6 flex-grow">
+                            ${p.desc}
+                        </p>
+
                         <div class="grid grid-cols-3 gap-2 border-t border-white/5 pt-6">
                             ${p.impact.map((val, i) => `
                                 <div class="text-center">
                                     <div class="text-blue-500 font-black text-sm md:text-base">${val}</div>
-                                    <div class="text-[7px] md:text-[8px] text-zinc-500 uppercase font-bold tracking-tighter">${p.impactLabels[i]}</div>
+                                    <div class="text-[7px] md:text-[8px] text-zinc-500 uppercase font-bold tracking-tighter">
+                                        ${p.impactLabels[i]}
+                                    </div>
                                 </div>
-                            `).join('')}
+                            `).join("")}
+                        </div>
+
+                        <!-- PROJECT ACTION BUTTONS -->
+                        <div class="mt-6 flex flex-wrap gap-2">
+
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); openModal(${p.id})"
+                                class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-500 transition">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                Case Study
+                            </button>
+
+                            ${p.demoUrl ? `
+                                <a
+                                    href="${p.demoUrl}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onclick="event.stopPropagation()"
+                                    class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Live Demo
+                                </a>
+                            ` : `
+                                <span class="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-zinc-500">
+                                    <i data-lucide="clock-3" class="w-4 h-4"></i>
+                                    Demo Coming Soon
+                                </span>
+                            `}
+
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `).join("");
+
             lucide.createIcons();
         }
+
+
+        // ==========================================
+        // CASE STUDY MODAL
+        // ==========================================
 
         function openModal(id) {
             const p = projects.find(proj => proj.id === id);
-            const container = document.getElementById('modalContainer');
+
+            if (!p) return;
+
+            const container = document.getElementById("modalContainer");
+
             container.innerHTML = `
                 <div class="relative h-48 md:h-96">
-                    <img src="${p.image}" class="w-full h-full object-cover">
+
+                    <img src="${p.image}" class="w-full h-full object-cover" alt="${p.title}">
+
                     <div class="absolute inset-0 bg-gradient-to-t from-[#161922] via-transparent to-transparent"></div>
-                    <button onclick="closeModal()" class="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 bg-black/50 hover:bg-white hover:text-black rounded-full flex items-center justify-center transition-all">
+
+                    <button
+                        onclick="closeModal()"
+                        class="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 bg-black/50 hover:bg-white hover:text-black rounded-full flex items-center justify-center transition-all">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
+
                 </div>
+
                 <div class="p-6 md:p-12">
-                    <h2 class="text-2xl md:text-6xl font-black tracking-tighter mb-4">${p.title}</h2>
-                    <p class="text-blue-500 font-bold mb-8 md:mb-10 tracking-widest uppercase text-[10px] md:text-xs">Client: ${p.client}</p>
+
+                    <h2 class="text-2xl md:text-6xl font-black tracking-tighter mb-4">
+                        ${p.title}
+                    </h2>
+
+                    <p class="text-blue-500 font-bold mb-8 md:mb-10 tracking-widest uppercase text-[10px] md:text-xs">
+                        Client: ${p.client}
+                    </p>
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mb-10 md:mb-12">
+
                         <div class="bg-white/5 p-6 md:p-8 rounded-3xl">
-                            <h4 class="text-red-500 font-black text-[10px] uppercase mb-3 tracking-widest">Business Challenge</h4>
-                            <p class="text-zinc-400 leading-relaxed text-xs md:text-sm">${p.challenge}</p>
+                            <h4 class="text-red-500 font-black text-[10px] uppercase mb-3 tracking-widest">
+                                Business Challenge
+                            </h4>
+
+                            <p class="text-zinc-400 leading-relaxed text-xs md:text-sm">
+                                ${p.challenge}
+                            </p>
                         </div>
+
                         <div class="bg-blue-500/10 p-6 md:p-8 rounded-3xl border border-blue-500/20">
-                            <h4 class="text-blue-500 font-black text-[10px] uppercase mb-3 tracking-widest">Our Solution</h4>
-                            <p class="text-zinc-300 leading-relaxed text-xs md:text-sm">${p.solution}</p>
+                            <h4 class="text-blue-500 font-black text-[10px] uppercase mb-3 tracking-widest">
+                                Our Solution
+                            </h4>
+
+                            <p class="text-zinc-300 leading-relaxed text-xs md:text-sm">
+                                ${p.solution}
+                            </p>
                         </div>
+
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        ${p.tags.map(t => `<span class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-full text-[10px] md:text-xs text-zinc-500 font-bold">${t}</span>`).join('')}
+
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        ${p.tags.map(t => `
+                            <span class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-full text-[10px] md:text-xs text-zinc-500 font-bold">
+                                ${t}
+                            </span>
+                        `).join("")}
+                    </div>
+
+                    <!-- DEMO & SOURCE BUTTONS -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+
+                        ${p.demoUrl ? `
+                            <a
+                                href="${p.demoUrl}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-500 transition">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                Lihat Live Demo
+                            </a>
+                        ` : `
+                            <span class="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-500">
+                                <i data-lucide="clock-3" class="w-4 h-4"></i>
+                                Demo belum tersedia
+                            </span>
+                        `}
+
+                        ${p.sourceUrl ? `
+                            <a
+                                href="${p.sourceUrl}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/5 transition">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                Source Code GitHub
+                            </a>
+                        ` : ""}
+
                     </div>
                 </div>
             `;
-            document.getElementById('caseStudyModal').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+
+            document.getElementById("caseStudyModal").style.display = "flex";
+            document.body.style.overflow = "hidden";
+
             lucide.createIcons();
         }
 
+
+        // ==========================================
+        // CLOSE MODAL
+        // ==========================================
+
         function closeModal() {
-            document.getElementById('caseStudyModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
+            document.getElementById("caseStudyModal").style.display = "none";
+            document.body.style.overflow = "auto";
         }
 
-        function filterProjects(cat) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            const filtered = cat === 'All' ? projects : projects.filter(p => p.category === cat);
+
+        // ==========================================
+        // FILTER PROJECTS
+        // ==========================================
+
+        function filterProjects(cat, button) {
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            if (button) button.classList.add("active");
+
+            const filtered = cat === "All"
+                ? projects
+                : projects.filter(p => p.category === cat);
+
             renderProjects(filtered);
         }
 
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const val = e.target.value.toLowerCase();
-            const filtered = projects.filter(p => p.title.toLowerCase().includes(val));
+
+        // ==========================================
+        // SEARCH PROJECTS
+        // ==========================================
+
+        document.getElementById("searchInput").addEventListener("input", e => {
+            const val = e.target.value.toLowerCase().trim();
+
+            const filtered = projects.filter(p =>
+                p.title.toLowerCase().includes(val) ||
+                p.category.toLowerCase().includes(val) ||
+                p.desc.toLowerCase().includes(val)
+            );
+
             renderProjects(filtered);
         });
 
+
+        // ==========================================
+        // KEYBOARD ESCAPE
+        // ==========================================
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeModal();
+        });
+
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+
         window.onload = () => {
             renderProjects(projects);
+
             setTimeout(() => {
-                document.getElementById('preloader').style.opacity = '0';
-                setTimeout(() => document.getElementById('preloader').style.display = 'none', 500);
+                const preloader = document.getElementById("preloader");
+                preloader.style.opacity = "0";
+
+                setTimeout(() => {
+                    preloader.style.display = "none";
+                }, 500);
+
             }, 600);
         };
     </script>
+
 </body>
 </html>
