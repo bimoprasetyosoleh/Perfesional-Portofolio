@@ -1,351 +1,711 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pricing | Bimo Prasetyo</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" type="image/png" href="src/assets/logo/White.png" />
-    <link rel="apple-touch-icon" href="src/assets/logo/White.png" />
+  <title>Pricing & Services | BMPRSTY</title>
+  <meta name="description" content="Pilih layanan digital BMPRSTY: Landing Page, Business Website, dan Web Application untuk membantu bisnis berkembang." />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FIX LUCIDE: Ikon bundle lengkap -->
-    <script src="https://unpkg.com/lucide@0.400.0/dist/umd/lucide.js"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+  <link rel="icon" type="image/png" href="src/assets/logo/White.png" />
+  <link rel="apple-touch-icon" href="src/assets/logo/White.png" />
 
-    <style>
-      :root {
-        --bg: #0f0f0f;
-        --card: #171717;
-        --primary: #3b82f6;
-      }
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.400.0/dist/umd/lucide.js"></script>
 
-      body {
-        font-family: "Inter", sans-serif;
-        background-color: var(--bg);
-        color: white;
-        margin: 0;
-        padding: 0;
-        overflow: hidden; /* Lock scroll saat loading */
-      }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-      /* --- BENTO STYLES --- */
-      .bento-card {
-        background: var(--card);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 24px;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .bento-card:hover {
-        border-color: var(--primary);
-        transform: translateY(-5px);
-        background: #1c1c1c;
-        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-      }
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #171717;
+      --primary: #3b82f6;
+      --muted: #a1a1aa;
+    }
 
-      /* --- NAVIGATION --- */
-      .glass-nav {
-        background: rgba(23, 23, 23, 0.8);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 6px;
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        width: fit-content;
-        min-width: 320px;
-      }
-      .nav-link {
-        color: #a1a1aa;
-        transition: 0.3s;
-        padding: 8px 16px;
-        border-radius: 14px;
-        font-weight: 600;
-        font-size: 13px;
-        white-space: nowrap;
-      }
-      @media (max-width: 640px) {
-        .glass-nav {
-          width: 92%;
-          min-width: auto;
-          justify-content: space-around;
-        }
-        .nav-link {
-          padding: 8px 12px;
-          font-size: 11px;
-        }
-      }
-      .nav-link:hover {
-        color: white;
-        background: rgba(255, 255, 255, 0.05);
-      }
-      .nav-link.active {
-        color: white;
-        background: var(--primary);
-      }
+    * {
+      box-sizing: border-box;
+    }
 
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      .animate-in {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: #fff;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* PRELOADER */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+
+    #preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* PRICING CARD */
+    .bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 24px;
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(59,130,246,.65);
+      box-shadow: 0 24px 60px -25px rgba(37,99,235,.22);
+    }
+
+    .featured-card {
+      border: 1px solid rgba(59,130,246,.8);
+      box-shadow: 0 0 45px rgba(37,99,235,.08);
+    }
+
+    .featured-card:hover {
+      box-shadow: 0 24px 70px -25px rgba(37,99,235,.3);
+    }
+
+    .price-number {
+      letter-spacing: -0.075em;
+      line-height: 1;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      line-height: 1.5;
+    }
+
+    .feature-list i {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* BUTTON */
+    .plan-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      transition: all .25s ease;
+    }
+
+    .plan-button.secondary {
+      background: #262626;
+      border: 1px solid #3f3f46;
+      color: #fff;
+    }
+
+    .plan-button.secondary:hover {
+      background: #333;
+      border-color: #52525b;
+    }
+
+    .plan-button.primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(37,99,235,.2);
+    }
+
+    .plan-button.primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(37,99,235,.3);
+    }
+
+    /* NAVIGATION */
+    .glass-nav {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 6px;
+      overflow-x: auto;
+      background: rgba(23,23,23,.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.4);
+      scrollbar-width: none;
+    }
+
+    .glass-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      flex-shrink: 0;
+      color: #a1a1aa;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: .25s ease;
+    }
+
+    .nav-link:hover {
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+
+    .nav-link.active {
+      color: white;
+      background: var(--primary);
+    }
+
+    /* ANIMATION */
+    @keyframes fadeInUp {
+      from {
         opacity: 0;
-        animation: fadeInUp 0.8s ease forwards;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      opacity: 0;
+      animation: fadeInUp .75s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+
+    /* GLOW */
+    .hero-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(37,99,235,.12);
+      filter: blur(110px);
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    /* TERMS */
+    .term-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .glass-nav {
+        bottom: 12px;
+        width: calc(100% - 20px);
+        justify-content: flex-start;
       }
 
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--bg);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #333;
-        border-radius: 10px;
+      .nav-link {
+        padding: 10px 12px;
+        font-size: 11px;
       }
 
-      #preloader { position: fixed; inset: 0; z-index: 99999; background: var(--bg); display: flex; align-items: center; justify-content: center; }
-        
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
-    </style>
-  </head>
-  <body class="p-4 md:p-10 lg:p-16">
+      .bento-card {
+        border-radius: 20px;
+      }
 
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="w-12 h-12 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+      .featured-card {
+        order: -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="px-5 pt-16 pb-32 md:px-10 md:pt-20">
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-11 h-11 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+      <p class="text-zinc-500 text-xs font-bold tracking-[.2em] uppercase">
+        BMPRSTY
+      </p>
     </div>
-    
-    <!-- NAVIGASI RESPONSIF -->
-    <nav
-      class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 glass-nav shadow-2xl"
-    >
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="about.html" class="nav-link">About</a>
-      <a href="experience.html" class="nav-link">Exp</a>
-      <a href="projects.html" class="nav-link">Projects</a>
-      <a href="price.html" class="nav-link active">Pricing</a>
-      <a href="contact.html" class="nav-link">Contact</a>
-    </nav>
+  </div>
 
-    <main class="max-w-7xl mx-auto mb-32">
-      <div class="mb-14 animate-in text-center">
-        <h2
-          class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter"
+  <!-- BACKGROUND GLOW -->
+  <div class="hero-glow"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="glass-nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="experience.html" class="nav-link">Exp</a>
+    <a href="projects.html" class="nav-link">Projects</a>
+    <a href="price.html" class="nav-link active" aria-current="page">Pricing</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <main class="relative max-w-7xl mx-auto">
+
+    <!-- HERO -->
+    <section class="text-center mb-14 md:mb-16 animate-in">
+      <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-blue-500/20 bg-blue-500/10">
+        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+        <span class="text-blue-400 text-[10px] font-black uppercase tracking-[.18em]">
+          Services & Investment
+        </span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-tight">
+        Invest in Your
+        <span class="text-blue-500">Digital Growth.</span>
+      </h1>
+
+      <p class="text-zinc-500 mt-5 text-sm md:text-lg font-medium max-w-2xl mx-auto leading-relaxed">
+        Solusi digital profesional untuk membantu bisnis berkembang,
+        meningkatkan kepercayaan pelanggan, dan mengoptimalkan operasional.
+      </p>
+
+      <p class="text-zinc-600 text-xs mt-5">
+        Transparent pricing. Tailored solutions. Real business impact.
+      </p>
+    </section>
+
+    <!-- PRICING GRID -->
+    <section id="pricing" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+      <!-- PLAN 01 -->
+      <article class="bento-card p-7 md:p-8 animate-in delay-1">
+
+        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-7">
+          <i data-lucide="layout-template" class="w-6 h-6 text-blue-500"></i>
+        </div>
+
+        <div class="mb-5">
+          <p class="text-blue-500 text-[10px] font-black uppercase tracking-[.18em] mb-3">
+            01 / Starter
+          </p>
+
+          <h2 class="text-2xl font-black mb-2">
+            Landing Page
+          </h2>
+
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Bangun kehadiran digital profesional untuk memperkenalkan bisnis Anda.
+          </p>
+        </div>
+
+        <div class="mb-8">
+          <p class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-3">
+            Harga mulai dari
+          </p>
+
+          <div class="flex items-baseline gap-2">
+            <span class="price-number text-4xl lg:text-5xl font-black">Rp1,5</span>
+            <span class="text-lg font-bold text-zinc-500">Juta</span>
+          </div>
+        </div>
+
+        <div class="flex-grow space-y-5">
+          <p class="text-[10px] font-black uppercase tracking-widest text-blue-500">
+            Fitur yang didapatkan
+          </p>
+
+          <ul class="feature-list space-y-3 text-sm text-zinc-400">
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Website satu halaman</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Responsive mobile & desktop</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Profil dan informasi usaha</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Layanan dan daftar harga</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Tombol WhatsApp</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Google Maps</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> SEO dasar</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 2 kali revisi</li>
+          </ul>
+
+          <div class="pt-5 border-t border-white/5">
+            <p class="text-xs text-zinc-500">
+              <i data-lucide="clock" class="inline w-3.5 h-3.5 mr-1"></i>
+              Estimasi 3–5 hari kerja
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="contact.html?service=Landing%20Page"
+          class="plan-button secondary mt-8"
         >
-          Flexible Pricing
+          Konsultasi Paket
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- PLAN 02 - FEATURED -->
+      <article class="bento-card featured-card p-7 md:p-8 animate-in delay-2">
+
+        <div class="absolute top-0 right-7 bg-blue-600 px-4 py-2 rounded-b-xl text-[9px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">
+          Most Popular
+        </div>
+
+        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-7">
+          <i data-lucide="building-2" class="w-6 h-6 text-blue-500"></i>
+        </div>
+
+        <div class="mb-5">
+          <p class="text-blue-500 text-[10px] font-black uppercase tracking-[.18em] mb-3">
+            02 / Professional
+          </p>
+
+          <h2 class="text-2xl font-black mb-2">
+            Business Website
+          </h2>
+
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Website profesional untuk memperkuat identitas dan kredibilitas bisnis.
+          </p>
+        </div>
+
+        <div class="mb-8">
+          <p class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-3">
+            Harga mulai dari
+          </p>
+
+          <div class="flex items-baseline gap-2">
+            <span class="price-number text-4xl lg:text-5xl font-black">Rp3</span>
+            <span class="text-lg font-bold text-zinc-500">Juta</span>
+          </div>
+        </div>
+
+        <div class="flex-grow space-y-5">
+          <p class="text-[10px] font-black uppercase tracking-widest text-blue-500">
+            Fitur yang didapatkan
+          </p>
+
+          <ul class="feature-list space-y-3 text-sm text-zinc-400">
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Hingga 5 halaman website</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Custom premium design</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Profil dan identitas bisnis</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Layanan dan katalog produk</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Galeri dan testimonial</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Form pemesanan / inquiry</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Integrasi WhatsApp & Maps</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> SEO dasar</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 3 kali revisi</li>
+          </ul>
+
+          <div class="pt-5 border-t border-white/5">
+            <p class="text-xs text-zinc-500">
+              <i data-lucide="clock" class="inline w-3.5 h-3.5 mr-1"></i>
+              Estimasi 7–14 hari kerja
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="contact.html?service=Business%20Website"
+          class="plan-button primary mt-8"
+        >
+          Konsultasi Paket
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- PLAN 03 -->
+      <article class="bento-card p-7 md:p-8 animate-in delay-3">
+
+        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-7">
+          <i data-lucide="database" class="w-6 h-6 text-blue-500"></i>
+        </div>
+
+        <div class="mb-5">
+          <p class="text-blue-500 text-[10px] font-black uppercase tracking-[.18em] mb-3">
+            03 / Advanced
+          </p>
+
+          <h2 class="text-2xl font-black mb-2">
+            Web Application
+          </h2>
+
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Sistem digital khusus untuk mengelola operasional dan kebutuhan bisnis.
+          </p>
+        </div>
+
+        <div class="mb-8">
+          <p class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-3">
+            Harga mulai dari
+          </p>
+
+          <div class="flex items-baseline gap-2">
+            <span class="price-number text-4xl lg:text-5xl font-black">Rp5</span>
+            <span class="text-lg font-bold text-zinc-500">Juta</span>
+          </div>
+        </div>
+
+        <div class="flex-grow space-y-5">
+          <p class="text-[10px] font-black uppercase tracking-widest text-blue-500">
+            Contoh fitur sistem
+          </p>
+
+          <ul class="feature-list space-y-3 text-sm text-zinc-400">
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Login dan autentikasi</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Admin dashboard</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Manajemen data dan database</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Modul sesuai kebutuhan bisnis</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Laporan operasional dasar</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Role dan hak akses</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Responsive interface</li>
+            <li><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Testing dan deployment</li>
+          </ul>
+
+          <div class="pt-5 border-t border-white/5">
+            <p class="text-xs text-zinc-500">
+              <i data-lucide="clock" class="inline w-3.5 h-3.5 mr-1"></i>
+              Estimasi 3–6 minggu
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="contact.html?service=Web%20Application"
+          class="plan-button secondary mt-8"
+        >
+          Konsultasi Paket
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+    </section>
+
+    <!-- CUSTOM PROJECT -->
+    <section class="mt-16 md:mt-20 animate-in">
+
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#171717] p-7 md:p-10">
+
+        <div class="absolute -right-20 -top-28 w-72 h-72 rounded-full bg-blue-600/10 blur-3xl"></div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-blue-400 text-[10px] font-black uppercase tracking-widest mb-4">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Custom Solutions
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-black tracking-tight mb-3">
+              Punya kebutuhan yang berbeda?
+            </h2>
+
+            <p class="text-zinc-500 text-sm md:text-base leading-relaxed">
+              Setiap bisnis memiliki proses dan tantangan yang berbeda.
+              Ceritakan kebutuhan Anda, dan kami akan membantu merancang
+              solusi digital yang sesuai.
+            </p>
+          </div>
+
+          <a
+            href="contact.html?service=Custom%20Project"
+            class="relative flex-shrink-0 inline-flex items-center justify-center gap-3 bg-white text-black hover:bg-blue-500 hover:text-white px-7 py-4 rounded-xl font-extrabold text-sm transition-all"
+          >
+            Diskusikan Project
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section class="mt-16 md:mt-20 max-w-4xl mx-auto animate-in">
+
+      <div class="text-center mb-9">
+        <p class="text-blue-500 text-[10px] font-black uppercase tracking-[.2em] mb-3">
+          Before We Start
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-black tracking-tight">
+          Project Terms
         </h2>
-        <p
-          class="text-zinc-500 mt-4 text-base md:text-lg font-medium max-w-2xl mx-auto"
-        >
-          Paket penawaran terbaik untuk membantu digitalisasi bisnis Anda dengan
-          teknologi modern.
+
+        <p class="text-zinc-500 text-sm mt-3">
+          Beberapa hal yang perlu diketahui sebelum memulai project.
         </p>
       </div>
 
-      <!-- PRICING GRID -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- 1. LANDING PAGE -->
-        <div class="bento-card p-8 animate-in" style="animation-delay: 0.1s">
-          <div
-            class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-8"
-          >
-            <i data-lucide="layout" class="w-6 h-6 text-blue-500"></i>
-          </div>
-          <h3 class="text-2xl font-black mb-2">Landing Page</h3>
-          <p
-            class="text-zinc-500 text-xs uppercase font-bold tracking-widest mb-6"
-          >
-            Mulai dari
-          </p>
-          <div class="flex items-baseline gap-1 mb-8">
-            <span class="text-4xl lg:text-5xl font-black tracking-tighter"
-              >Rp1.5</span
-            >
-            <span class="text-xl font-bold text-zinc-500 italic">Jt</span>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-          <div class="space-y-4 flex-grow">
-            <p
-              class="text-[10px] font-black uppercase tracking-widest text-blue-500"
-            >
-              Cocok Untuk
+        <div class="term-item p-5 rounded-2xl bg-[#171717] border border-white/5">
+          <i data-lucide="wallet" class="w-5 h-5 text-blue-500"></i>
+          <div>
+            <h3 class="font-bold text-sm mb-1">Payment Terms</h3>
+            <p class="text-zinc-500 text-xs leading-relaxed">
+              Pembayaran 50% di awal dan 50% setelah project selesai,
+              sebelum publikasi atau penyerahan source code.
             </p>
-            <ul class="space-y-3 text-sm text-zinc-400">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i> Cafe
-                & Resto
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i> Salon
-                & Barbershop
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Bengkel
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i> Toko
-                Online
-              </li>
-            </ul>
           </div>
-
-          <a
-            href="contact.html"
-            class="mt-10 block w-full text-center bg-zinc-800 hover:bg-zinc-700 text-white py-4 rounded-xl font-bold transition-all border border-zinc-700"
-            >Choose Plan</a
-          >
         </div>
 
-        <!-- 2. COMPANY PROFILE (Featured) -->
-        <div
-          class="bento-card p-8 animate-in border-blue-600/50"
-          style="animation-delay: 0.2s"
-        >
-          <div
-            class="absolute top-0 right-8 bg-blue-600 px-3 py-1 rounded-b-lg text-[10px] font-black uppercase tracking-widest"
-          >
-            Most Popular
-          </div>
-          <div
-            class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-8"
-          >
-            <i data-lucide="building-2" class="w-6 h-6 text-blue-500"></i>
-          </div>
-          <h3 class="text-2xl font-black mb-2">Company Profile</h3>
-          <p
-            class="text-zinc-500 text-xs uppercase font-bold tracking-widest mb-6"
-          >
-            Mulai dari
-          </p>
-          <div class="flex items-baseline gap-1 mb-8">
-            <span class="text-4xl lg:text-5xl font-black tracking-tighter"
-              >Rp3.0</span
-            >
-            <span class="text-xl font-bold text-zinc-500 italic">Jt</span>
-          </div>
-
-          <div class="space-y-4 flex-grow">
-            <p
-              class="text-[10px] font-black uppercase tracking-widest text-blue-500"
-            >
-              Untuk Bisnis
+        <div class="term-item p-5 rounded-2xl bg-[#171717] border border-white/5">
+          <i data-lucide="globe" class="w-5 h-5 text-blue-500"></i>
+          <div>
+            <h3 class="font-bold text-sm mb-1">Domain & Hosting</h3>
+            <p class="text-zinc-500 text-xs leading-relaxed">
+              Biaya domain, hosting, dan layanan pihak ketiga
+              dihitung terpisah sesuai kebutuhan.
             </p>
-            <ul class="space-y-3 text-sm text-zinc-400">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Perusahaan (CV/PT)
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Kontraktor
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Klinik & Kesehatan
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Lembaga / Yayasan
-              </li>
-            </ul>
           </div>
-
-          <a
-            href="contact.html"
-            class="mt-10 block w-full text-center bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold transition-all shadow-lg shadow-blue-500/20"
-            >Choose Plan</a
-          >
         </div>
 
-        <!-- 3. WEB APPLICATION -->
-        <div class="bento-card p-8 animate-in" style="animation-delay: 0.3s">
-          <div
-            class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center mb-8"
-          >
-            <i data-lucide="database-zap" class="w-6 h-6 text-blue-500"></i>
-          </div>
-          <h3 class="text-2xl font-black mb-2">Web Application</h3>
-          <p
-            class="text-zinc-500 text-xs uppercase font-bold tracking-widest mb-6"
-          >
-            Mulai dari
-          </p>
-          <div class="flex items-baseline gap-1 mb-8">
-            <span class="text-4xl lg:text-5xl font-black tracking-tighter"
-              >Rp5.0</span
-            >
-            <span class="text-xl font-bold text-zinc-500 italic">Jt</span>
-          </div>
-
-          <div class="space-y-4 flex-grow">
-            <p
-              class="text-[10px] font-black uppercase tracking-widest text-blue-500"
-            >
-              Contoh Sistem
+        <div class="term-item p-5 rounded-2xl bg-[#171717] border border-white/5">
+          <i data-lucide="refresh-cw" class="w-5 h-5 text-blue-500"></i>
+          <div>
+            <h3 class="font-bold text-sm mb-1">Revisions</h3>
+            <p class="text-zinc-500 text-xs leading-relaxed">
+              Revisi mengikuti batas paket. Fitur tambahan
+              atau perubahan scope dapat dikenakan biaya.
             </p>
-            <ul class="space-y-3 text-sm text-zinc-400">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Dashboard & POS
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i> CRM /
-                Managemen
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Inventory System
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
-                Booking Apps
-              </li>
-            </ul>
           </div>
-
-          <a
-            href="contact.html"
-            class="mt-10 block w-full text-center bg-zinc-800 hover:bg-zinc-700 text-white py-4 rounded-xl font-bold transition-all border border-zinc-700"
-            >Choose Plan</a
-          >
         </div>
+
+        <div class="term-item p-5 rounded-2xl bg-[#171717] border border-white/5">
+          <i data-lucide="headset" class="w-5 h-5 text-blue-500"></i>
+          <div>
+            <h3 class="font-bold text-sm mb-1">Maintenance</h3>
+            <p class="text-zinc-500 text-xs leading-relaxed">
+              Maintenance, update, dan pengembangan lanjutan
+              dapat menggunakan paket layanan terpisah.
+            </p>
+          </div>
+        </div>
+
       </div>
-    </main>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        if (typeof lucide !== "undefined") lucide.createIcons();
-        const preloader = document.getElementById("preloader");
-        const progress = document.getElementById("loader-progress");
-        setTimeout(() => {
-          progress.style.width = "100%";
-        }, 100);
-        window.addEventListener("load", () => {
-          setTimeout(() => {
-            preloader.style.opacity = "0";
-            preloader.style.visibility = "hidden";
-            document.body.style.overflow = "auto";
-            document.body.style.overflowX = "hidden";
-          }, 1000);
-        });
-      });
-    </script>
-  </body>
+      <p class="text-center text-zinc-600 text-[11px] leading-relaxed mt-7">
+        Estimasi pengerjaan dihitung setelah kebutuhan project dan materi
+        dari klien telah lengkap. Harga akhir menyesuaikan scope pekerjaan.
+      </p>
+
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="text-center mt-20 mb-10 animate-in">
+
+      <p class="text-blue-500 text-[10px] font-black uppercase tracking-[.2em] mb-4">
+        Let's Work Together
+      </p>
+
+      <h2 class="text-3xl md:text-5xl font-black tracking-tighter">
+        Ready to build
+        <span class="text-blue-500">something great?</span>
+      </h2>
+
+      <p class="text-zinc-500 text-sm md:text-base max-w-xl mx-auto mt-5 leading-relaxed">
+        Mulai transformasi digital bisnis Anda bersama BMPRSTY.
+        Diskusikan kebutuhan project Anda sekarang.
+      </p>
+
+      <a
+        href="contact.html"
+        class="inline-flex items-center gap-3 mt-8 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-extrabold text-sm transition-all shadow-lg shadow-blue-600/20"
+      >
+        Hubungi BMPRSTY
+        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 pt-7 pb-5 text-center">
+      <p class="text-zinc-600 text-xs">
+        © <span id="current-year"></span> BMPRSTY.
+        Build Your Digital Presence.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // Lucide icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Dynamic year
+      const yearElement = document.getElementById("current-year");
+
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+
+      // Preloader
+      const preloader = document.getElementById("preloader");
+
+      const hidePreloader = () => {
+        if (preloader) {
+          preloader.classList.add("hide");
+        }
+      };
+
+      window.addEventListener("load", hidePreloader, { once: true });
+
+      // Fallback if load event is delayed
+      setTimeout(hidePreloader, 2500);
+
+    });
+  </script>
+
+</body>
 </html>
